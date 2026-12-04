@@ -218,6 +218,48 @@ python3 -B scripts/render_prompt.py --catalog
 
 `--catalog` 另含适用任务、识别差异、限制与来源，仅查询本地文本，不需要图片缓存。配方的唯一真源是 [STYLES.md](STYLES.md)，渲染器原样提取；选型建议不覆盖配方。
 
+### 用 Infistar 跑图
+
+以「一只鸟停在细枝上」为例，先在仓库根目录把水墨配方输出到 `prompt.txt`。已有 Agent 输出的完整纯文本提示词，也可以直接存入这个文件。
+
+```bash
+python3 -B scripts/render_prompt.py --style ink-wash \
+  --subject '一只鸟停在细枝上' --aspect 1:1 > prompt.txt
+```
+
+通过 [Infistar 项目合作注册链接](https://infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)注册，在控制台创建 API Key，并配置为环境变量 `INFISTAR_API_KEY`。在[模型广场](https://infistar.cc/pricing)确认图像生成模型的 ID 和支持的尺寸。下面以 `gpt-image-2` 和 `1024x1024` 为例，任选一种方式运行一次，接口响应会保存在 `result.json`。
+
+**curl**（使用 jq 将多行提示词编码为 JSON）
+
+```bash
+jq -n --rawfile prompt prompt.txt \
+  '{model: "gpt-image-2", prompt: $prompt, size: "1024x1024", n: 1}' |
+  curl --fail-with-body -sS 'https://infistar.cc/v1/images/generations' \
+    -H "Authorization: Bearer ${INFISTAR_API_KEY:?请先设置 INFISTAR_API_KEY}" \
+    -H 'Content-Type: application/json' --data-binary @- -o result.json
+```
+
+**Python**（依赖可用 `python3 -m pip install requests` 安装）
+
+```python
+import os
+from pathlib import Path
+
+import requests
+
+prompt = Path("prompt.txt").read_text(encoding="utf-8")
+response = requests.post(
+    "https://infistar.cc/v1/images/generations",
+    headers={"Authorization": f"Bearer {os.environ['INFISTAR_API_KEY']}"},
+    json={"model": "gpt-image-2", "prompt": prompt, "size": "1024x1024", "n": 1},
+    timeout=300,
+)
+response.raise_for_status()
+Path("result.json").write_bytes(response.content)
+```
+
+换模型时可以复用同一份提示词，实际笔触和构图会随模型变化。3.1、19、20、22 号画风还要传入参考图，请按下文的[调用与参考图要求](#调用与参考图要求)执行。更多用法见 [Infistar 图像 API 参数](https://doc.infistar.cc/api-reference/image-generation)和[图形界面教程](https://doc.infistar.cc/integration-guides/image-generation-quickstart)。
+
 ### 用 22 号转绘原图
 
 ```bash

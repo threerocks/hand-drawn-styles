@@ -1,14 +1,14 @@
 # hand-drawn-styles
 
-[![hand-drawn-styles × Infistar.cc 赞助横幅](https://hand-drawn-images.pages.dev/hand-drawn/assets/sponsors/infistar-2026-11-lossless.webp)](https://infistar.ai/register?aff=HANDDRAWNSTYLES&ref_source=link)
+[![hand-drawn-styles × Infistar.cc 赞助横幅](https://hand-drawn-images.pages.dev/hand-drawn/assets/sponsors/infistar-2026-11-lossless.webp)](https://www.infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)
 
 hand-drawn-styles × Infistar.cc
 
 低至官方 0.1 折，省 99%；Claude、GPT、Gemini、Grok、DeepSeek 等一个 Key 使用。官方渠道，模型可验真；200+ 模型、16 个品牌，文本、图片、视频一个 Key 全搞定。
 
-hand-drawn-styles 用户通过[专属链接](https://infistar.ai/register?aff=HANDDRAWNSTYLES&ref_source=link)注册直接送 ¥5。
+hand-drawn-styles 用户通过[专属链接](https://www.infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)注册直接送 ¥5。
 
-专属链接：[https://infistar.ai/register?aff=HANDDRAWNSTYLES&ref_source=link](https://infistar.ai/register?aff=HANDDRAWNSTYLES&ref_source=link)
+专属链接：[https://www.infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link](https://www.infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)
 
 ---
 
@@ -227,7 +227,7 @@ python3 -B scripts/render_prompt.py --style ink-wash \
   --subject '一只鸟停在细枝上' --aspect 1:1 > prompt.txt
 ```
 
-通过 [Infistar 项目合作注册链接](https://infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)注册，在控制台创建 API Key，并配置为环境变量 `INFISTAR_API_KEY`。在[模型广场](https://infistar.cc/pricing)确认图像生成模型的 ID 和支持的尺寸。下面以 `gpt-image-2` 和 `1024x1024` 为例，任选一种方式运行一次，接口响应会保存在 `result.json`。
+通过 [Infistar 项目合作注册链接](https://www.infistar.cc/register?aff=HANDDRAWNSTYLES&ref_source=link)注册，在控制台创建 API Key，并配置为环境变量 `INFISTAR_API_KEY`。在[模型广场](https://infistar.cc/pricing)确认图像生成模型的 ID 和支持的尺寸。下面以 `gpt-image-2` 和 `1024x1024` 为例，任选一种方式运行一次，接口响应会保存在 `result.json`。
 
 **curl**（使用 jq 将多行提示词编码为 JSON）
 
